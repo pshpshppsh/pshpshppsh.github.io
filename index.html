@@ -64,6 +64,12 @@ ol.steps li{margin:0 0 6px}
 .warn{background:var(--pale);border-radius:8px;padding:12px 14px;margin:0 0 10px;font-size:16px}
 .warn b{display:block;margin-bottom:4px}
 .hidden{display:none!important}
+#ai-questions details.qa>summary{position:relative;padding-right:30px}
+#ai-questions details.qa>summary::after{content:"+";position:absolute;right:2px;top:12px;color:var(--soft);font-weight:400;font-size:20px;line-height:1}
+#ai-questions details.qa[open]>summary::after{content:"−"}
+.toc a{color:var(--link);text-decoration:none}
+.toc a:hover,.toc a:focus{text-decoration:underline}
+section{scroll-margin-top:16px}
 </style>
 </head>
 <body>
@@ -74,11 +80,11 @@ ol.steps li{margin:0 0 6px}
 <nav class="toc" aria-label="페이지 구성">
 <p>이 페이지는 이렇게 구성돼 있습니다.</p>
 <ol>
-<li>설정 따라 하기 — 화면 보며 따라 하는 블로그 글 링크</li>
-<li>RAID 구성·확장 — RAID 종류 비교와 하드 추가 설정 순서</li>
-<li>AI가 뽑은 질문 리스트 — 현장에서 자주 나올 질문과 답변</li>
-<li>고객 질문 — 유튜브 영상에서 추린 질문 135개</li>
-<li>용어 풀이 — 자주 나오는 말 설명</li>
+<li><a href="#howto">설정 따라 하기 — 화면 보며 따라 하는 블로그 글 링크</a></li>
+<li><a href="#raid">RAID 구성·확장 — RAID 종류 비교와 하드 추가 설정 순서</a></li>
+<li><a href="#ai-questions">AI가 뽑은 질문 리스트 — 현장에서 자주 나올 질문과 답변</a></li>
+<li><a href="#qna">고객 질문 — 유튜브 영상에서 추린 질문 135개</a></li>
+<li><a href="#words">용어 풀이 — 자주 나오는 말 설명</a></li>
 </ol>
 <p class="tip">아래 검색창에서 링크와 질문을 함께 찾을 수 있습니다.</p>
 </nav>
@@ -388,8 +394,17 @@ ol.steps li{margin:0 0 6px}
 <script>
 const input = document.getElementById('search');
 const count = document.getElementById('count');
+let savedOpen = null;
 input.addEventListener('input', () => {
   const kw = input.value.trim().toLowerCase();
+  if (kw && savedOpen === null) {
+    savedOpen = new Map();
+    document.querySelectorAll('details').forEach(d => savedOpen.set(d, d.open));
+  }
+  if (!kw && savedOpen !== null) {
+    savedOpen.forEach((wasOpen, d) => { d.open = wasOpen; });
+    savedOpen = null;
+  }
   let links = 0, qs = 0;
   document.querySelectorAll('details.cat').forEach(cat => {
     let shown = 0;
