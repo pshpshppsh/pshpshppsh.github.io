@@ -50,6 +50,14 @@ footer{padding:48px 0 56px;color:var(--soft);font-size:15px}
 .yt a{color:var(--link);text-decoration:none;white-space:nowrap}
 .src{color:var(--soft);font-size:15.5px;margin:-8px 0 18px}
 .src a{color:var(--link)}
+
+.raidcat .body{padding-top:6px}
+.raidcat details.qa summary span{font-size:15.5px}
+.spec{color:var(--soft);font-size:15.5px;margin:0 0 8px}
+ol.steps{margin:0 0 12px;padding-left:22px}
+ol.steps li{margin:0 0 6px}
+.warn{background:var(--pale);border-radius:8px;padding:12px 14px;margin:0 0 10px;font-size:16px}
+.warn b{display:block;margin-bottom:4px}
 .hidden{display:none!important}
 </style>
 </head>
@@ -99,6 +107,39 @@ footer{padding:48px 0 56px;color:var(--soft);font-size:15px}
 <details class="cat"><summary>유지관리·초기화<span class="n">1개</span></summary><div class="body">
 <a class="link" href="https://www.manualfactory.net/ko/19629">DSM 7 공장 초기화 방법</a>
 <p class="note">되돌릴 수 없습니다. 시작 전에 데이터를 백업하세요.</p>
+</div></details>
+</section>
+<section id="raid"><h2>RAID 구성·확장</h2><p class="lead">RAID 종류 차이와, 하드를 추가할 때의 설정 순서입니다. RAID는 백업이 아니니 작업 전 백업부터 확인하세요.</p>
+<details class="cat raidcat"><summary>RAID 종류 비교<span class="n">8종</span></summary><div class="body">
+<details class="qa"><summary><b>Basic</b><span>디스크 1개를 그대로 쓰는 가장 단순한 구성</span></summary><div><p class="spec">최소 디스크 1개 · 장애 허용 0개</p><p>디스크 한 개를 일반 외장하드처럼 씁니다. 용량은 그 디스크만큼 전부 쓸 수 있지만, 고장 나면 파일도 함께 사라집니다.</p><p><b>이런 곳에:</b> 임시 저장, 다시 구할 수 있는 파일, 백업이 따로 확실한 경우만.</p></div></details>
+<details class="qa"><summary><b>RAID 0</b><span>여러 디스크를 하나로 이어 속도와 용량을 다 쓰는 구성</span></summary><div><p class="spec">최소 디스크 2개 · 장애 허용 0개</p><p>파일을 쪼개 여러 디스크에 나눠 저장해 속도가 빠르고 용량도 합친 만큼 씁니다. 대신 디스크 하나만 고장 나도 전체 파일을 잃습니다.</p><p><b>이런 곳에:</b> 영상 편집 임시 작업처럼 속도만 중요하고 원본이 따로 있는 경우. 고객 자료 보관용으로는 권하지 않습니다.</p></div></details>
+<details class="qa"><summary><b>RAID 1</b><span>같은 내용을 거울처럼 복사해 두는 구성</span></summary><div><p class="spec">최소 디스크 2개 · 장애 허용 1개(2개 기준)</p><p>똑같은 파일을 두 디스크에 동시에 써서, 하나가 고장 나도 남은 하나로 계속 쓸 수 있습니다. 실제 용량은 디스크 1개분만 됩니다. 예를 들어 4TB 두 개면 약 4TB입니다.</p><p><b>이런 곳에:</b> 2베이 NAS, 소규모 사무실의 기본 구성.</p></div></details>
+<details class="qa"><summary><b>RAID 5</b><span>복구용 정보를 나눠 저장해 용량과 안전을 같이 잡는 구성</span></summary><div><p class="spec">최소 디스크 3개 · 장애 허용 1개</p><p>디스크 하나분の 용량을 복구용으로 쓰고 나머지를 실제 용량으로 씁니다. 4TB 세 개면 약 8TB, 네 개면 약 12TB입니다. 하나가 고장 나도 계속 쓸 수 있지만, 복구 중에는 느려지고 그 사이 또 고장 나면 위험합니다.</p><p><b>이런 곳에:</b> 4베이 이상 사무실의 일반적인 파일 보관.</p></div></details>
+<details class="qa"><summary><b>RAID 6</b><span>복구용 정보를 두 겹으로 두어 두 개 고장까지 버티는 구성</span></summary><div><p class="spec">최소 디스크 4개 · 장애 허용 2개</p><p>RAID 5보다 안전하지만 실제 용량은 디스크 2개분을 뺀 만큼으로 줄고, 쓰는 속도는 조금 느립니다. 4TB 네 개면 약 8TB입니다.</p><p><b>이런 곳에:</b> 디스크가 많고 자료가 중요해 복구 중 추가 고장까지 대비해야 하는 곳.</p></div></details>
+<details class="qa"><summary><b>RAID 10</b><span>거울 복사(RAID 1)와 나눠 저장(RAID 0)을 합친 구성</span></summary><div><p class="spec">최소 디스크 4개(짝수) · 장애 허용 쌍마다 1개</p><p>속도와 안전을 같이 얻지만 실제 용량은 전체의 절반만 됩니다. 4TB 네 개면 약 8TB입니다. 같은 쌍의 두 디스크가 모두 고장 나면 파일을 잃습니다.</p><p><b>이런 곳에:</b> 데이터베이스, 가상화처럼 속도와 안정성이 모두 중요한 업무.</p></div></details>
+<details class="qa"><summary><b>SHR</b><span>용량이 다른 디스크도 알뜰하게 묶는 시놀로지 방식</span></summary><div><p class="spec">최소 디스크 1개(보호는 2개부터) · 장애 허용 1개</p><p>RAID 5와 비슷하게 디스크 하나 고장에 대비하면서, 용량이 서로 다른 디스크를 섞어도 남는 공간을 최대한 살립니다. 나중에 큰 디스크로 하나씩 교체해 용량을 늘리기도 쉽습니다. 단, 디스크 1개만 넣은 SHR은 보호가 없습니다.</p><p><b>이런 곳에:</b> 대부분의 일반 설치. 특별한 이유가 없으면 SHR을 권합니다.</p></div></details>
+<details class="qa"><summary><b>SHR-2</b><span>SHR에 복구용 정보를 두 겹으로 둔 방식</span></summary><div><p class="spec">최소 디스크 4개 · 장애 허용 2개</p><p>SHR의 장점(다른 용량 디스크 혼용, 쉬운 확장)에 두 개 고장까지 버티는 안전을 더했습니다. 대신 실제 용량은 그만큼 줄어듭니다.</p><p><b>이런 곳에:</b> 디스크 수가 많고 자료가 중요한 사무실.</p></div></details>
+<a class="link" href="https://www.synology.com/ko-kr/support/RAID_calculator">시놀로지 공식 RAID 계산기 — 디스크 조합별 예상 용량 확인</a>
+<p class="note">실제 사용 가능 용량은 시스템 예약 공간 등에 따라 계산값보다 조금 적을 수 있습니다. 서로 다른 용량의 디스크를 섞는 SHR 조합은 공식 계산기로 확인하는 게 정확합니다.</p>
+</div></details>
+<details class="cat raidcat"><summary>하드 추가 설정법<span class="n">SHR · RAID 1</span></summary><div class="body">
+<details class="qa"><summary><b>SHR에 하드 추가하기</b><span>꽂기만 해서는 안 되고, 저장소 관리자에서 확장을 눌러야 합니다</span></summary><div><p class="spec"></p><ol class="steps">
+<li>작업 전에 중요한 자료가 백업돼 있는지, 스토리지 풀 상태가 정상인지 확인합니다.</li>
+<li>새 하드를 빈 베이에 장착합니다. 핫스왑을 지원하지 않는 모델은 전원을 끄고 장착합니다.</li>
+<li>DSM <b>저장소 관리자 → 스토리지 풀</b>에서 해당 풀의 메뉴(⋯)를 열고 <b>드라이브 추가</b>를 선택해 새 하드를 고릅니다. 새 하드의 기존 데이터는 지워집니다.</li>
+<li>확장이 끝날 때까지 기다립니다. 몇 시간에서 하루 이상 걸릴 수 있고, 그동안 사용은 되지만 느려집니다.</li>
+<li>확장이 끝나면 <b>저장소 관리자 → 볼륨</b>에서 볼륨 설정을 열어 <b>크기 수정 → 최대</b>를 눌러야 실제 사용 용량이 늘어납니다. 이 단계를 빼먹으면 용량이 그대로입니다.</li>
+</ol>
+<div class="warn"><b>주의</b>새 하드는 기존 디스크 중 가장 작은 하드와 같거나 커야 합니다. 확장 중에는 절대 전원을 끄지 마세요. 디스크 1개짜리 SHR에 하드를 추가하면 보호만 생기고 용량은 늘지 않습니다(예: 4TB 1개에 4TB 추가 → 그대로 약 4TB, 대신 하나 고장 나도 버팁니다).</div></div></details>
+<details class="qa"><summary><b>RAID 1에 하드 추가하기</b><span>그냥 추가하면 용량이 늘지 않습니다. RAID 5로 바꿔야 합니다</span></summary><div><p class="spec"></p><p>RAID 1은 거울 복사라 하드를 더 꽂아도 실제 용량이 늘지 않습니다. 용량을 늘리려면 RAID 5로 유형을 변경해야 하며, 데이터는 지워지지 않습니다.</p>
+<ol class="steps">
+<li>작업 전에 백업과 스토리지 풀 정상 상태를 확인합니다.</li>
+<li>RAID 1 디스크가 2개면 새 하드 1개를 먼저 장착합니다(RAID 5는 최소 3개 필요). 이미 3개 이상으로 구성된 RAID 1이면 새 하드 없이 바로 변경할 수 있습니다.</li>
+<li>DSM <b>저장소 관리자 → 스토리지 풀</b>에서 해당 풀의 메뉴(⋯)를 열고 <b>RAID 유형 변경 → RAID 5</b>를 선택합니다. 새 하드를 추가한 경우 그 하드를 함께 선택합니다. 새 하드의 기존 데이터는 지워집니다.</li>
+<li>변환이 끝날 때까지 기다립니다. 몇 시간에서 하루 이상 걸릴 수 있고, 그동안 사용은 되지만 느려집니다.</li>
+<li>변환이 끝나면 <b>저장소 관리자 → 볼륨</b>에서 <b>크기 수정 → 최대</b>를 눌러 실제 사용 용량을 늘립니다. 예: 4TB 두 개 RAID 1(약 4TB)에 4TB를 추가해 RAID 5로 바꾸면 약 8TB가 됩니다.</li>
+</ol>
+<div class="warn"><b>주의</b>새 하드는 기존 하드와 같거나 커야 합니다. 변환 중에는 절대 전원을 끄지 마세요. RAID 5에서 RAID 1로 되돌리는 변경은 데이터 삭제 없이 되지 않으니, 변경 전에 고객과 꼭 확인하세요.</div></div></details>
 </div></details>
 </section>
 <section id="ai-questions"><h2>AI가 뽑은 질문 리스트</h2><p class="lead">설치 현장에서 고객이 실제로 물어볼 가능성이 높은 질문을 AI가 중요도 순으로 골라, 그대로 말씀하실 수 있는 답변으로 정리했습니다.</p>
@@ -321,6 +362,22 @@ input.addEventListener('input', () => {
   let links = 0, qs = 0;
   document.querySelectorAll('details.cat').forEach(cat => {
     let shown = 0;
+    if (cat.classList.contains('raidcat')) {
+      cat.querySelectorAll('details.qa').forEach(item => {
+        const hit = !kw || item.textContent.toLowerCase().includes(kw);
+        item.classList.toggle('hidden', !hit);
+        if (hit) { shown++; qs++; }
+      });
+      cat.querySelectorAll('a.link').forEach(a => {
+        const hit = !kw || a.textContent.toLowerCase().includes(kw);
+        a.classList.toggle('hidden', !hit);
+        if (hit) { shown++; links++; }
+      });
+      cat.querySelectorAll('.note').forEach(p => p.classList.toggle('hidden', !!kw));
+      cat.classList.toggle('hidden', !!kw && shown === 0);
+      if (kw && shown > 0) cat.open = true;
+      return;
+    }
     cat.querySelectorAll('a.link').forEach(a => {
       const hit = !kw || a.textContent.toLowerCase().includes(kw);
       a.classList.toggle('hidden', !hit);
