@@ -72,16 +72,6 @@ ol.steps li{margin:0 0 6px}
 section{scroll-margin-top:16px}
 summary:hover{background:var(--pale)}
 
-#beginner .lead{font-size:17px}
-#beginner details.qa>summary{position:relative;padding:18px 34px 18px 14px;background:var(--pale);border-radius:10px;margin:0 0 10px;font-size:19px}
-#beginner details.qa{border-top:none}
-#beginner details.qa>summary::after{content:"+";position:absolute;right:14px;top:14px;color:var(--soft);font-weight:400;font-size:24px;line-height:1}
-#beginner details.qa[open]>summary::after{content:"−"}
-#beginner details.qa summary b{font-size:19px}
-#beginner details.qa summary span{font-size:16px}
-#beginner details.qa>div{font-size:18px;padding:2px 6px 20px}
-#beginner ol.steps li{margin:0 0 10px}
-#beginner .help{background:var(--pale);border-radius:10px;padding:14px 16px;font-size:17px;margin-top:6px}
 @media(max-width:640px){.w{margin:10px;padding:0 18px;border-radius:12px}header{padding-top:28px}}
 </style>
 </head>
@@ -93,7 +83,6 @@ summary:hover{background:var(--pale)}
 <nav class="toc" aria-label="페이지 구성">
 <p>이 페이지는 이렇게 구성돼 있습니다.</p>
 <ol>
-<li><a href="#beginner">처음이세요? 쉬운 안내 — 하고 싶은 일부터 골라 따라 하기</a></li>
 <li><a href="#howto">설정 따라 하기 — 화면 보며 따라 하는 블로그 글 링크</a></li>
 <li><a href="#raid">RAID 구성·확장 — RAID 종류 비교와 하드 추가 설정 순서</a></li>
 <li><a href="#ai-questions">AI가 뽑은 질문 리스트 — 현장에서 자주 나올 질문과 답변</a></li>
@@ -106,38 +95,7 @@ summary:hover{background:var(--pale)}
 <p id="count" aria-live="polite"></p>
 </header>
 
-<section id="beginner"><h2>1. 처음이세요? 쉬운 안내</h2><p class="lead">어려운 말은 몰라도 됩니다. 하고 싶은 일을 골라 순서대로 따라 하세요.</p>
-<details class="qa"><summary><b>파일 넣고 꺼내기</b><span>컴퓨터에서 NAS 폴더를 여는 방법</span></summary><div><ol class="steps">
-<li>컴퓨터와 NAS가 같은 공유기(인터넷을 나눠 주는 기계)에 연결돼 있는지 확인하세요.</li>
-<li>윈도우 탐색기(노란 폴더 모양)를 여세요.</li>
-<li>위쪽 주소칸에 설치 기사에게 받은 NAS 주소를 입력하고 Enter를 누르세요.</li>
-<li>아이디와 비밀번호를 입력하면 폴더가 열립니다.</li>
-<li>파일을 그 폴더로 끌어다 놓으면 NAS에 저장되고, 반대로 끌어오면 컴퓨터로 꺼내집니다.</li>
-</ol><p>폴더를 자주 쓰면 마우스 오른쪽 버튼으로 "네트워크 드라이브 연결"을 눌러 두세요. 다음부터는 내 컴퓨터에 드라이브처럼 바로 보입니다.</p></div></details>
-<details class="qa"><summary><b>휴대폰 사진 백업</b><span>사진이 자동으로 NAS에 저장되게 하기</span></summary><div><ol class="steps">
-<li>휴대폰 앱스토어에서 "Synology Photos" 앱을 설치하세요.</li>
-<li>앱을 열고 설치 기사에게 받은 주소·아이디·비밀번호로 로그인하세요.</li>
-<li>사진 접근을 허용하고 "사진 백업"을 켜세요.</li>
-<li>와이파이에서만 백업할지 정하세요. 데이터 요금이 걱정되면 와이파이만 고르세요.</li>
-<li>앱을 한 번 열어 백업이 끝났는지 확인하세요.</li>
-</ol><p>백업은 복사본을 따로 만들어 두는 것입니다. 휴대폰에서 사진을 지워도 NAS에 남은 복사본은 그대로 있습니다.</p></div></details>
-<details class="qa"><summary><b>밖에서 접속하기</b><span>집이나 회사 밖에서도 파일 보기</span></summary><div><ol class="steps">
-<li>설치 기사에게 받은 접속 주소(QuickConnect 주소)를 확인하세요.</li>
-<li>휴대폰이나 컴퓨터 인터넷 창에 그 주소를 입력하세요.</li>
-<li>아이디와 비밀번호로 로그인하세요.</li>
-<li>파일을 보거나 내려받을 수 있습니다. 사진은 Synology Photos 앱이 더 편합니다.</li>
-</ol><p>주소가 없거나 로그인이 안 되면 설정을 바꾸지 말고 설치 기사에게 물어보세요. 비밀번호는 다른 사람과 나눠 쓰지 마세요.</p></div></details>
-<details class="qa"><summary><b>문제 생겼을 때</b><span>안 열리거나 경고가 뜰 때 먼저 볼 것</span></summary><div><ol class="steps">
-<li>NAS 전원이 켜져 있고 앞쪽 불빛이 들어와 있는지 보세요.</li>
-<li>랜선(인터넷 선)이 빠져 있지 않은지 확인하세요.</li>
-<li>컴퓨터와 휴대폰이 같은 와이파이에 연결돼 있는지 보세요.</li>
-<li>경고 문구가 뜨면 사진으로 찍어 두세요. 기사에게 보여 주면 빨리 해결됩니다.</li>
-<li>하드 고장 경고가 뜨면 전원을 끄지 말고 바로 연락하세요.</li>
-</ol><p>RAID(레이드)는 하드 하나가 고장 나도 파일이 남도록 묶어 둔 것입니다. 그래도 실수로 지우거나 고장이 겹치면 사라질 수 있어, 중요한 파일은 따로 복사본(백업)이 필요합니다.</p></div></details>
-<p class="help"><b>그래도 안 되면</b> 혼자 설정을 바꾸지 말고 설치 기사에게 연락하세요. 경고 문구 사진을 함께 보내면 더 빨리 도와드릴 수 있습니다.</p>
-</section>
-
-<section id="howto"><h2>2. 설정 따라 하기</h2><p class="lead">화면을 보며 따라 할 수 있는 외부 블로그 글입니다.</p>
+<section id="howto"><h2>1. 설정 따라 하기</h2><p class="lead">화면을 보며 따라 할 수 있는 외부 블로그 글입니다.</p>
 <details class="cat"><summary>백업·복원<span class="n">5개</span></summary><div class="body">
 <a class="link" href="https://tttae.tistory.com/122">하이퍼 백업 방법 (tttae)</a>
 <a class="link" href="https://blog.1nfra.kr/378">하이퍼 백업 방법 (1nfra)</a>
@@ -176,7 +134,7 @@ summary:hover{background:var(--pale)}
 <p class="note">되돌릴 수 없습니다. 시작 전에 데이터를 백업하세요.</p>
 </div></details>
 </section>
-<section id="raid"><h2>3. RAID 구성·확장</h2><p class="lead">RAID 종류 차이와, 하드를 추가할 때의 설정 순서입니다. RAID는 백업이 아니니 작업 전 백업부터 확인하세요.</p>
+<section id="raid"><h2>2. RAID 구성·확장</h2><p class="lead">RAID 종류 차이와, 하드를 추가할 때의 설정 순서입니다. RAID는 백업이 아니니 작업 전 백업부터 확인하세요.</p>
 <details class="cat raidcat"><summary>RAID 종류 비교<span class="n">8종</span></summary><div class="body">
 <details class="qa"><summary><b>Basic</b><span>디스크 1개를 그대로 쓰는 가장 단순한 구성</span></summary><div><p class="spec">최소 디스크 1개 · 장애 허용 0개</p><p>디스크 한 개를 일반 외장하드처럼 씁니다. 용량은 그 디스크만큼 전부 쓸 수 있지만, 고장 나면 파일도 함께 사라집니다.</p><p><b>이런 곳에:</b> 임시 저장, 다시 구할 수 있는 파일, 백업이 따로 확실한 경우만.</p></div></details>
 <details class="qa"><summary><b>RAID 0</b><span>여러 디스크를 하나로 이어 속도와 용량을 다 쓰는 구성</span></summary><div><p class="spec">최소 디스크 2개 · 장애 허용 0개</p><p>파일을 쪼개 여러 디스크에 나눠 저장해 속도가 빠르고 용량도 합친 만큼 씁니다. 대신 디스크 하나만 고장 나도 전체 파일을 잃습니다.</p><p><b>이런 곳에:</b> 영상 편집 임시 작업처럼 속도만 중요하고 원본이 따로 있는 경우. 고객 자료 보관용으로는 권하지 않습니다.</p></div></details>
@@ -210,7 +168,7 @@ summary:hover{background:var(--pale)}
 <div class="warn"><b>주의</b>새 하드는 기존 하드와 같거나 커야 합니다. 변환 중에는 절대 전원을 끄지 마세요. RAID 5에서 RAID 1로 되돌리는 변경은 데이터 삭제 없이 되지 않으니, 변경 전에 고객과 꼭 확인하세요.</div></div></details>
 </div></details>
 </section>
-<section id="ai-questions"><h2>4. AI가 뽑은 질문 리스트</h2><p class="lead">설치 현장에서 고객이 실제로 물어볼 가능성이 높은 질문을 AI가 중요도 순으로 골라, 그대로 말씀하실 수 있는 답변으로 정리했습니다.</p>
+<section id="ai-questions"><h2>3. AI가 뽑은 질문 리스트</h2><p class="lead">설치 현장에서 고객이 실제로 물어볼 가능성이 높은 질문을 AI가 중요도 순으로 골라, 그대로 말씀하실 수 있는 답변으로 정리했습니다.</p>
 <details class="qa" id="ai1"><summary><b>1. 하드를 넣은 만큼 용량을 다 쓸 수 있나요?</b><span>아니요. 고장 대비용 공간을 빼고 남은 만큼이 실제 사용 용량입니다.</span></summary><div><p>“하드 전체 용량을 다 쓰시는 건 아니고, 한 개가 고장 나도 버틸 공간을 따로 떼어 둡니다. 예를 들어 4TB 세 개를 SHR이나 RAID 5로 묶으면 실제로는 약 8TB를 쓰시고, 4TB 두 개를 RAID 1로 묶으면 약 4TB를 쓰십니다. 그래서 설치 전에 실제 사용 용량을 먼저 확인해 드리겠습니다.”</p></div></details>
 <details class="qa" id="ai2"><summary><b>2. 하드 하나가 고장 나면 파일이 사라지나요?</b><span>보호 구성으로 설치하면 파일은 그대로 두고 계속 쓸 수 있습니다.</span></summary><div><p>“지금 구성은 하드 한 개가 고장 나도 파일이 사라지지 않게 해 둔 상태라, 업무는 계속하실 수 있습니다. 다만 그 상태로 오래 두면 두 번째 고장에 약해지니, 경고가 뜨면 바로 알려 주세요. 새 하드로 교체하고 복구가 끝날 때까지는 전원을 끄지 않는 게 중요합니다.”</p></div></details>
 <details class="qa" id="ai3"><summary><b>3. RAID로 묶었으면 백업은 안 해도 되나요?</b><span>아니요. RAID는 고장 대비, 백업은 삭제·감염 대비입니다.</span></summary><div><p>“RAID는 하드 고장에 대비하는 기능이지 백업은 아닙니다. 실수로 지운 파일이나 랜섬웨어에 걸린 파일은 RAID에도 그대로 반영됩니다. 중요한 자료는 외장하드나 다른 장소에 한 벌 더 복사해 두셔야 안전합니다.”</p></div></details>
@@ -246,7 +204,7 @@ summary:hover{background:var(--pale)}
 <details class="qa" id="ai33"><summary><b>33. 랜선은 아무거나 써도 되나요?</b><span>Cat5e 이상이면 기가비트 속도가 나오고, 10G는 Cat6A가 좋습니다.</span></summary><div><p>“일반 기가비트 연결이면 Cat5e 이상 랜선이면 충분합니다. 선이 낡았거나 규격이 낮으면 속도가 100Mbps로 떨어질 수 있으니, 느리면 케이블부터 바꿔 보겠습니다. 나중에 10G로 올리실 계획이면 Cat6A 케이블로 미리 깔아 두는 게 좋습니다.”</p></div></details>
 <details class="qa" id="ai34"><summary><b>34. NAS를 끄지 않고 계속 켜 둬도 되나요?</b><span>네. 24시간 켜 두도록 설계됐고, 절전과 UPS를 함께 권합니다.</span></summary><div><p>“네, NAS는 24시간 켜 두는 걸 전제로 설계된 장비라 계속 켜 두셔도 됩니다. 안 쓸 때 하드를 재우는 절전 설정을 켜 두면 전기와 소음을 줄일 수 있습니다. 다만 정전으로 갑자기 꺼지는 건 좋지 않으니, 자료가 중요하시면 UPS를 함께 권합니다.”</p></div></details>
 </section>
-<section id="qna"><h2>5. 고객 질문</h2><p class="lead">한 줄 답이 먼저 보입니다. 누르면 자세한 설명이 열립니다.</p>
+<section id="qna"><h2>4. 고객 질문</h2><p class="lead">한 줄 답이 먼저 보입니다. 누르면 자세한 설명이 열립니다.</p>
 <p class="src">이 질문 리스트는 유튜브 재생목록 <a href="https://youtube.com/playlist?list=PLdixPhn7YcxJOljQb2FMjGA_AMG8PMoP_">「시놀로지 나스」</a>에 올라온 영상 내용을 추려 정리한 것입니다. 자세한 설명은 각 그룹 아래 원본 영상에서 볼 수 있습니다.</p>
 <details class="grp"><summary>디스크 구성<span class="n">21개</span></summary><div class="body">
 <p class="yt">관련 영상: <a href="https://youtu.be/9HQFvmBxY6o">▶ RAID 종류와 고르는 법</a> · <a href="https://youtu.be/HyMUNDNzmag">▶ SHR을 쓰지 않는 이유</a> · <a href="https://youtu.be/4q1-J60ZCYU">▶ 속도 다른 디스크를 RAID로 묶으면</a> · <a href="https://youtu.be/FQNIMDIOndU">▶ RAID 1 읽기 속도와 SHR</a></p>
@@ -411,7 +369,7 @@ summary:hover{background:var(--pale)}
 <details class="qa" id="q135"><summary><b>새 NAS에서 Btrfs를 쓰려면 기존 데이터를 그대로 유지할 수 있나요?</b><span>Btrfs가 아니었다면 포맷해야 해요. 먼저 백업하세요.</span></summary><div><p>기존 디스크가 Btrfs를 사용하지 않았다면, Btrfs로 바꾸기 위해 디스크를 포맷해야 합니다. 즉 데이터를 지우고 새로 구성해야 하므로 사전 백업이 필수입니다. 이 때문에 마이그레이션 대신 새 장비처럼 처음부터 설정하는 선택도 가능합니다.</p></div></details>
 </div></details>
 </section>
-<section id="words"><h2>6. 용어 풀이</h2><p class="lead">설명에 자주 나오는 말만 골랐습니다.</p>
+<section id="words"><h2>5. 용어 풀이</h2><p class="lead">설명에 자주 나오는 말만 골랐습니다.</p>
 <details class="cat"><summary>용어 20개 보기</summary><div class="body"><dl>
 <div><dt>NAS</dt><dd>네트워크로 연결해 여러 기기가 함께 쓰는 저장 장치</dd></div>
 <div><dt>DSM</dt><dd>시놀로지 NAS의 운영체제. 윈도우 같은 역할</dd></div>
@@ -490,17 +448,6 @@ input.addEventListener('input', () => {
       if (kw && shown > 0) cat.open = true;
     }
   });
-  const beginnerSection = document.getElementById('beginner');
-  if (beginnerSection) {
-    let shown = 0;
-    beginnerSection.querySelectorAll('details.qa').forEach(item => {
-      const hit = !kw || item.textContent.toLowerCase().includes(kw);
-      item.classList.toggle('hidden', !hit);
-      if (hit) { shown++; qs++; }
-      if (kw && hit) item.open = true;
-    });
-    beginnerSection.classList.toggle('hidden', !!kw && shown === 0);
-  }
   const aiSection = document.getElementById('ai-questions');
   if (aiSection) {
     let shown = 0;
