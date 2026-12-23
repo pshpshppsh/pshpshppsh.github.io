@@ -26,6 +26,8 @@ details.group summary small{color:#888;font-weight:400}
 <body>
 <h1>시놀로지 설치 자료 링크 모음</h1>
 <p class="sub">설치 현장에서 자주 찾는 설정 방법과 고객 질문 모음입니다. 계속 업데이트됩니다.</p>
+<input id="search" type="search" placeholder="검색 (예: 백업, RAID, 속도, VPN)">
+<div id="count"></div>
 
 <h2>백업·복원</h2>
 <a class="link" href="https://tttae.tistory.com/122">하이퍼 백업 방법 (tttae)</a>
@@ -53,8 +55,6 @@ details.group summary small{color:#888;font-weight:400}
 
 
 <h2>고객 질문 리스트 (135개)</h2>
-<input id="search" type="search" placeholder="질문 검색 (예: 백업, RAID, 속도)">
-<div id="count"></div>
 <details class="group"><summary>1. RAID·SHR·디스크 구성 <small>(21개)</small></summary>
 <div class="qa"><p class="q">1. RAID가 뭔가요? 왜 해야 하죠?</p><p class="a">여러 하드디스크를 묶어 쓰는 방식으로, 목적은 성능과 가용성입니다. 가용성이란 디스크가 고장 나도 업무가 중단되지 않는 것을 말합니다. 둘 다 잡으려면 비용이 많이 들어서 용도에 맞게 골라야 합니다.</p></div>
 <div class="qa"><p class="q">2. 디스크를 그냥 각각 쓰거나 JBOD로 묶으면 안 되나요?</p><p class="a">기본 방식은 디스크를 개별 드라이브로 쓰는 것이고, JBOD는 여러 디스크를 하나로 보이게 순서대로 채워 쓰는 방식입니다. 둘 다 고장이 나면 그 디스크 내용을 복구할 수 없어 가용성이 없습니다. 업무용으로는 추천드리지 않습니다.</p></div>
@@ -226,7 +226,19 @@ input.addEventListener('input', () => {
     g.classList.toggle('hidden', groupShown === 0);
     if (kw && groupShown > 0) g.open = true;
   });
-  count.textContent = kw ? shown + '개 질문이 검색됐습니다' : '';
+  let linkShown = 0;
+  document.querySelectorAll('a.link').forEach(a => {
+    const hit = !kw || a.textContent.toLowerCase().includes(kw);
+    a.classList.toggle('hidden', !hit);
+    if (hit) linkShown++;
+  });
+  document.querySelectorAll('h2').forEach(h => {
+    if (h.textContent.includes('고객 질문')) { h.classList.toggle('hidden', shown === 0 && !!kw); return; }
+    let n = h.nextElementSibling, any = false;
+    while (n && n.tagName !== 'H2') { if (n.tagName === 'A' && !n.classList.contains('hidden')) any = true; n = n.nextElementSibling; }
+    h.classList.toggle('hidden', !!kw && !any);
+  });
+  count.textContent = kw ? '링크 ' + linkShown + '개, 질문 ' + shown + '개가 검색됐습니다' : '';
 });
 </script>
 </body>
